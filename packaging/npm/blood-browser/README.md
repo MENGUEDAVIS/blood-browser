@@ -17,6 +17,34 @@ claude mcp add blood-browser -- npx -y @context-dot-dev/blood-browser mcp
 
 Or install the command once: `npm install -g @context-dot-dev/blood-browser`, then `blood-browser --help`.
 
+## Pi Roam (npm launcher on Linux and macOS)
+
+Use a persistent npm installation on the machine where the session works.
+For an SSH session, run these on the remote host as the session user.
+A temporary npx cache is not a stable path for Pi.
+
+```sh
+blood-browser mcp install pi-roam --dry-run
+blood-browser mcp install pi-roam
+blood-browser mcp doctor pi-roam
+```
+
+This writes a machine entry to `~/.config/pi/mcp.json`. It runs the packaged
+binary over stdio with only `tabs` and `tree`. To also allow navigation and
+extraction, run `blood-browser mcp install pi-roam --browse`. Run install
+again without `--browse` to return to the two discovery tools. Doctor checks
+the local MCP handshake and tool list. In Pi, check the machine file switch
+under Settings → mcp.json and ask for `api("mcp__blood_browser")` to confirm
+session discovery. Other plugins and browsers remain available.
+
+Run `blood-browser mcp uninstall pi-roam` before moving or removing the
+package. Only matching managed entries can be changed. Both install and
+uninstall support `--dry-run`. Close other config editors first. Existing
+JSON is backed up beside the file before replacement. The backup can contain
+private data from other servers. Keep it private and remove it when no longer
+needed. Review conflicts manually, including an entry pointing to an older
+package location.
+
 ## Systems
 
 - Linux on x86-64 (with AVX2) and Arm64 (Armv8.2 with dot product), glibc 2.28 or later:

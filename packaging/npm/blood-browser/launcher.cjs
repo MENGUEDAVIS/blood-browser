@@ -122,6 +122,14 @@ function preflight() {
 const bin = program();
 preflight();
 const args = process.argv.slice(2);
+if (args[0] === 'mcp' && ['install', 'uninstall', 'doctor'].includes(args[1]) && args[2] === 'pi-roam') {
+  try {
+    require('./pi-roam.cjs')(bin, args[1], args.slice(3));
+  } catch (error) {
+    fail(error.message);
+  }
+  return;
+}
 
 // A package manager (npx, pnpm dlx, bunx, npm run) starts this through a shell of its own and, on SIGTERM, signals
 // only that shell, which dies without passing it on. So under a package manager stay in between: forward signals,

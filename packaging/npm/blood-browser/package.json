@@ -35,6 +35,7 @@
   },
   "files": [
     "launcher.cjs",
+    "pi-roam.cjs",
     "NOTICES.txt"
   ],
   "optionalDependencies": {

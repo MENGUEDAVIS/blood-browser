@@ -183,10 +183,11 @@ const template = JSON.parse(fs.readFileSync(path.join(here, 'blood-browser/packa
 template.version = version;
 template.optionalDependencies = Object.fromEntries(Object.keys(programs).sort().map((s) => [MAIN + '-' + s, version]));
 delete template.repository.directory;
-template.files = ['launcher.cjs'];
+template.files = ['launcher.cjs', 'pi-roam.cjs'];
 fs.writeFileSync(path.join(launcher, 'package.json'), JSON.stringify(template, null, 2) + '\n');
 fs.copyFileSync(path.join(here, 'blood-browser/launcher.cjs'), path.join(launcher, 'launcher.cjs'));
 fs.chmodSync(path.join(launcher, 'launcher.cjs'), 0o755);
+fs.copyFileSync(path.join(here, 'blood-browser/pi-roam.cjs'), path.join(launcher, 'pi-roam.cjs'));
 fs.copyFileSync(path.join(here, 'blood-browser/README.md'), path.join(launcher, 'README.md'));
 fs.copyFileSync(path.join(root, 'LICENSE'), path.join(launcher, 'LICENSE'));
 pack(launcher);
